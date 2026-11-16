@@ -4,6 +4,9 @@ Adapt this to the project's format. Remove optional milestone and parallelism se
 when they add no value. Replace angle-bracket fields with concrete values; leave unknown
 choices explicitly pending rather than implying agreement.
 
+Write in simplified technical English (about 80% ASD-STE100) and draw diagrams and charts
+as Mermaid blocks; see "Write compactly and draw in Mermaid" in the skill.
+
 ## Outcome and scope
 
 - Desired behavior and overall acceptance criteria: <observable result>

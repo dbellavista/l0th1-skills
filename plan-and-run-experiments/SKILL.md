@@ -76,6 +76,19 @@ disclose that limitation, keep phases explicit, and record a handoff without cla
 another model performed the work. Never call a provider API merely to simulate routing.
 Review does not add a human approval gate to already-authorized work.
 
+## Write compactly and draw in Mermaid
+
+- Write in simplified technical English, aiming for about 80% conformance with ASD-STE100.
+  This is a target, not an audit. Use short sentences (about 20 words), one idea each, the
+  active voice, the simple present tense, imperative steps, and one term per concept. Remove
+  filler and synonyms. Technical names, identifiers, metrics, and quoted commands are exempt.
+  Keep frozen historical records, quoted sources, and public text in their existing style.
+- Draw diagrams and charts as fenced `mermaid` blocks (flowchart, sequence, state, gantt,
+  pie, `xychart-beta`). Obsidian and Outline render them, and diffs stay readable. Add a
+  one-line caption that defines every label. Use an image only when Mermaid cannot show
+  the data (for example ROC curves, distributions, heatmaps, or many points). Link the
+  script and data that produced the image.
+
 ## Specify and review the protocol
 
 Before dispatch, record baselines and interventions; comparison conditions and controlled

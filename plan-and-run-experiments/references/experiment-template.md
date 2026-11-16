@@ -4,6 +4,9 @@ Adapt this to existing project records. Replace illustrative codes with locally 
 ones, define them before use, and leave unknowns explicitly unresolved. One document is
 sufficient for a small experiment; link to canonical records rather than duplicating them.
 
+Write in simplified technical English (about 80% ASD-STE100) and draw diagrams and charts
+as Mermaid blocks; see "Write compactly and draw in Mermaid" in the skill.
+
 ## Question and decision
 
 - Question, hypothesis, and plausible alternatives:

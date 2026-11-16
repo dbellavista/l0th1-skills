@@ -1,5 +1,12 @@
 # Validation
 
+## Compact writing and Mermaid update — 2026-11-16
+
+- Added a "Write compactly and draw in Mermaid" section to `plan-model-work` and
+  `plan-and-run-experiments`, and a pointer in both templates: about 80% ASD-STE100
+  conformance for plans and experiment records, and Mermaid for diagrams and charts.
+- Bundle tests were run; no behavioral exercise of the new guidance is claimed.
+
 ## Planning quota and recovery update — 2026-11-14
 
 - Added shared-pool quota admission, bounded coordinator activity, per-WP recovery

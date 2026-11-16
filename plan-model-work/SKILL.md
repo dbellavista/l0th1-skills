@@ -185,6 +185,19 @@ execution, drain in-flight work to safe checkpoints and launch nothing beyond th
 All policies still pause for blocking decisions, unavailable required models, or scope
 changes requiring user input. Progress updates alone are not pauses.
 
+## Write compactly and draw in Mermaid
+
+- Write in simplified technical English, aiming for about 80% conformance with ASD-STE100.
+  This is a target, not an audit. Use short sentences (about 20 words), one idea each, the
+  active voice, the simple present tense, imperative steps, and one term per concept. Remove
+  filler and synonyms. Technical names, identifiers, metrics, and quoted commands are exempt.
+  Keep frozen historical records, quoted sources, and public text in their existing style.
+- Draw diagrams and charts as fenced `mermaid` blocks (flowchart, sequence, state, gantt,
+  pie, `xychart-beta`). Obsidian and Outline render them, and diffs stay readable. Add a
+  one-line caption that defines every label. Use an image only when Mermaid cannot show
+  the data (for example ROC curves, distributions, heatmaps, or many points). Link the
+  script and data that produced the image.
+
 ## Deliver and maintain the plan
 
 Use the project's planning location and format; otherwise use a concise Markdown plan.

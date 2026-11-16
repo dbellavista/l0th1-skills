@@ -197,6 +197,11 @@ changes requiring user input. Progress updates alone are not pauses.
   one-line caption that defines every label. Use an image only when Mermaid cannot show
   the data (for example ROC curves, distributions, heatmaps, or many points). Link the
   script and data that produced the image.
+- Keep every chart narrow enough for a phone or a narrow editor pane. Start each `xychart-beta`
+  block with the init directive `%%{init: {"xyChart": {"width": 400, "height": 260}}}%%`; never
+  set a width above 400. Use at most 8 categories on the x-axis and labels of at most 12
+  characters. Draw flowcharts top-down (`flowchart TD`) with at most 3 nodes side by side and
+  short node labels. Use at most 6 slices in a `pie` chart.
 
 ## Deliver and maintain the plan
 

@@ -1,5 +1,12 @@
 # Validation
 
+## Narrow Mermaid charts — 2026-11-16
+
+- Added a phone-width rule to the Mermaid section of `plan-model-work` and
+  `plan-and-run-experiments`: `xychart-beta` init width 400 maximum, short labels, top-down
+  flowcharts, at most six pie slices.
+- Structural check only; charts were not rendered in Obsidian or Outline on a phone.
+
 ## Compact writing and Mermaid update — 2026-11-16
 
 - Added a "Write compactly and draw in Mermaid" section to `plan-model-work` and

@@ -5,9 +5,9 @@ description: "Build or extend typed Cyclopts CLIs with lazy command registration
 
 # Build a Python CLI
 
-Use a lightweight registry and typed plain functions. Keep product commands in an
-application member and development automation in Invoke. Read
-[the CLI design](references/cli-design.md) before adding commands.
+Keep product commands in an application member and development tasks in Invoke.
+Consult [CLI design](references/cli-design.md) when changing registration, output,
+error handling, or confirmation behavior.
 
 ## Scaffold or adapt
 
@@ -17,12 +17,10 @@ For a workspace made by `bootstrap-python-workspace`, run:
 python3 /path/to/build-python-cli/scripts/add_cli.py /path/to/project --command examplectl
 ```
 
-The script infers the namespace and distribution prefix from the ownership ledger,
-creates an application member, updates workspace sources and ownership, and writes CLI
-documentation. It installs nothing and refuses collisions before changing files.
-Sync with `uv sync --all-packages` afterward. The script supports the companion
-bootstrap layout; inspect and adapt assets instead for other layouts or existing CLIs.
-The design is reusable independently and does not require that skill to be installed.
+Use the script for the companion bootstrap layout. It reads naming from the ownership
+ledger, creates the app and docs, updates workspace sources and ownership, and checks
+for collisions before writing. Run `uv sync --all-packages` afterward. For an existing
+CLI or another layout, adapt the relevant assets in place.
 
 ## Add a command
 
@@ -55,12 +53,11 @@ uv run inv check
 uv run inv test.run --project apps/example-cli
 ```
 
-Substitute the selected executable and distribution prefix. Test successful execution,
-invalid inputs, expected failures, structured output, async execution, and destructive
-confirmation behavior. Guard tests should resolve every target, validate registry names
-and summaries, verify catalog freshness, and prove root/group help and search do not
-import leaf modules. Build and install the wheel with its member dependencies before
-claiming packaging works.
+Use the project's executable, member path, and commands for these checks. Test async and
+sync execution, invalid input, failure status, stdout/stderr separation, and destructive
+confirmation where applicable. Verify that registry targets resolve, names and help match
+the catalog, and root help, group help, and search leave leaf modules unloaded. Install
+the wheel with its member dependencies to verify packaging.
 
 Shell completion is optional: consult the installed Cyclopts version, generate scripts
 explicitly, and keep completion free of expensive startup or unbounded external lookups.

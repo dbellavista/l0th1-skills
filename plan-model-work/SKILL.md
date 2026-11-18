@@ -10,11 +10,6 @@ Planning alone does not start implementation, launch agents, or authorize Git mu
 When execution is requested, carry the plan's dependencies, review gates, commits, and
 user-selected pause policy through execution.
 
-Treat sessions as replaceable: repository artifacts and a compact execution record must
-carry progress across quota exhaustion or session loss. Model assignments do not require
-a different model or a separate agent for every WP; reuse a suitable executor when that
-reduces startup and context costs.
-
 ## Establish the execution contract
 
 Inspect applicable project instructions, relevant code and tests, the current branch,
@@ -72,27 +67,19 @@ packages only when useful. Consumers depend on a reviewed milestone when their w
 requires its accepted contract. Parallel WPs need disjoint ownership or an explicit
 integration strategy; coordinate commits so agents do not stage each other's changes.
 
-## Assign models by the work
+## Assign models and workers
 
-Choose the least costly available model likely to complete the WP reliably, considering
-ambiguity, reasoning depth, context size, tool support, and the cost of correcting errors.
-Provider names are examples of user-supplied rosters, not a permanent capability ranking.
-Do not assume an alias exists or silently replace an assigned model.
+Choose the least costly available model that can reliably meet each WP's acceptance
+criteria. Weigh reasoning depth, context size, tool access, and the cost of rework.
+Use a stronger reasoning model for ambiguous architecture or high-impact changes.
+If complexity exceeds the assignment, revise it and record why. Ask for a decision
+when the required model is unavailable or reassignment exceeds the agreed budget.
 
-| Work | Assignment preference |
-| --- | --- |
-| Bounded mechanical changes with precise acceptance criteria | Available economical model, such as a user-designated Haiku, Luna, or Flash |
-| Ordinary implementation and focused tests | Available implementation model, such as a user-designated Sonnet or Terra |
-| Ambiguous architecture, subtle concurrency, difficult debugging, or high-impact migration | Strongest suitable reasoning model |
-| Milestone and final code review | Strongest available review-capable model in the chosen roster |
-
-Record the actual model for each role. Names such as Opus, Sol, Argon, or Argus are not
-interchangeable identifiers: resolve the intended model from the available roster. Ask
-only if ambiguity affects a real assignment. Escalate a WP when investigation reveals
-greater complexity or an unsuccessful attempt shows the assignment is inadequate;
-update the plan and explain the reason. Do not repeatedly spend cheap attempts on a
-problem needing stronger reasoning. Request a decision if the needed model is unavailable
-or a change exceeds the user's cost constraints.
+Assign modest WPs that use the same files, interfaces, or findings to one suitable
+worker in sequence. Dispatch independent WPs to separate agents when the time saved,
+distinct expertise, or relief from context limits justifies the tokens spent briefing
+workers and integrating results. Record the grouping and order. Each WP keeps its own
+dependencies, verification, commit, and pause point.
 
 Include quota headroom and restart cost in routing decisions. Multiple agents or models
 may consume the same subscription pool; parallelism improves latency, not the allowance.
@@ -100,90 +87,26 @@ Default to one active executor per shared pool when headroom is unknown. Increas
 with evidence and within the execution contract. Preserve the assigned review gate when
 quota is low; defer it instead of silently weakening it.
 
-## Bound coordination and preserve progress
+## Plan execution and review
 
-Keep the coordinator focused on ready-package selection, dispatch, result validation,
-integration, and review gates. Give workers only their WP contract, relevant paths, and
-accepted dependency artifacts. Request compact completion records with evidence links;
-avoid importing full transcripts or repeating worker investigation and verification.
+Assign the strongest available review-capable model to every milestone, or to one final
+review for a plan without milestones. Prefer a fresh reviewer context. Review the
+integrated change against the base commit, dependencies, and acceptance criteria.
+Turn each actionable in-scope finding into a fix WP, then re-review the combined fixes.
+Pause if the same blocker survives two fix-and-review cycles without meaningful progress.
 
-Use completion/blocker notifications or runtime waits when available. Do not spend model
-turns repeatedly polling unchanged agents. With no event mechanism, use bounded status
-checks and back off, or record a handoff for the next explicit activation; do not promise
-automatic resumption. Batch independent dispatch and bookkeeping decisions.
+Plan one verified commit per WP, including investigations and fixes. At a per-WP pause,
+stop after the commit and before the next WP or review. At a milestone pause, finish
+review and required fixes first. With no milestones, the final review is that checkpoint.
 
-Set a concrete per-activation coordinator budget and say how it is enforced. Prefer a
-runtime-enforced token/turn/cost cap when supported, leaving checkpoint headroom. Otherwise
-use a soft default of at most three scheduling decisions per activation (dispatch a ready
-batch, handle a result batch, or advance a gate), then persist state and wait or hand off.
-Do not count progress narration as useful scheduling. This bounds activity, not exact
-tokens; include input, output, reasoning, and repeated context in any measured token budget.
-Keep review/implementation budgets separate and state whether runtime accounting includes
-children. Exhausting a budget requires a recovery checkpoint, not a completion claim.
+Set a coordinator budget per activation. Prefer an enforceable runtime cap. Otherwise
+default to a soft limit of three scheduling decisions, batching ready work and results.
+Reserve capacity for verification, review, and checkpoints. Record who owns each active
+WP and where a replacement worker can find its last verified step and partial changes.
 
-Each worker writes a compact checkpoint after a meaningful verified substep and before
-expensive operations, handoffs, or context loss. Keep one owned record per active WP and
-one coordinator-owned execution index. Record partial edits and failed or unrun checks;
-an interrupted WP remains incomplete until its acceptance checks and commit succeed.
-Checkpoint writes within a WP do not require additional Git commits.
-
-On quota pressure, stop new dispatch into the affected pool and checkpoint in-flight work
-where possible. A hard cutoff may prevent a final write, so never rely on a shutdown
-summary alone. On resumption, reconcile saved state against Git and actual artifacts,
-check whether old workers still run, and continue the next incomplete step without
-replaying the conversation. Follow the reference for quota observations, drain thresholds,
-and recovery fields. Quota/budget handoffs supplement the chosen pause policy; they never
-waive a requested user pause or authorize extra spending.
-
-## Gate delivery on review and fixes
-
-Each milestone requires code review by the strongest available review-capable model.
-Plans without milestones require the same review at the end. Prefer a fresh reviewer
-context, even when the reviewer uses the same model as the implementer. Review the
-integrated change against the base commit and acceptance criteria, including dependency
-boundaries, regressions, and relevant verification evidence.
-
-The reviewer returns findings with severity, affected locations, evidence or reproduction,
-and a concrete completion criterion. A clean review is valid; do not manufacture fixes.
-Turn every actionable in-scope finding into a fix WP with its own ID, dependencies,
-executor model, verification, and commit boundary. Link it to the finding and review gate.
-Record out-of-scope suggestions separately; do not quietly expand the task to implement them.
-
-Fix WPs inherit the same execution, pause, verification, and commit rules as original WPs.
-Re-review their combined result with the strongest review model, including regressions
-introduced by fixes. A milestone closes only when its acceptance criteria pass and its
-required findings are resolved. Any user-authorized deferral must be recorded with its
-remaining risk; unresolved blockers keep the gate open.
-
-Plan `implement -> verify -> commit -> review -> fix WPs -> verify/commit -> re-review`.
-Do not pre-invent fix packages before findings exist. If the same blocker survives two
-fix-and-review cycles without meaningful progress, pause with the evidence and a proposed
-change of approach. This is a problem pause even under problems-only execution.
-
-## Commit and pause semantics during execution
-
-On execution, establish the chosen branch before implementation and record its base
-commit. Preserve unrelated working-tree changes. A branch-switch conflict requires a
-decision; do not automatically stash, discard, or transplant user changes.
-
-Each completed WP, including every fix WP, gets a separate cohesive commit after its
-acceptance checks pass. Follow project commit conventions, stage only that WP's changes,
-and record the commit hash and actual verification in the plan. A documentation or
-investigation WP commits its durable deliverable. Do not create empty commits or mark a
-WP complete without its required artifact and commit; revise an unnecessary package or
-record a blocked commit instead. Do not amend or squash package commits unless requested.
-
-Keep `implemented/committed` distinct from `reviewed/accepted`. At a per-WP pause, stop
-after verification and commit, before starting another WP or review; name the next action.
-At a per-milestone pause, complete review, fix packages, and re-review before handing
-control back. Without milestones, the final review is that checkpoint. Problems-only
-execution continues through ordinary fix packages within scope.
-
-A requested pause is a real handoff: report completed IDs, commits, verification,
-findings, and the next ready action, then wait for the user to resume. In parallel
-execution, drain in-flight work to safe checkpoints and launch nothing beyond the pause.
-All policies still pause for blocking decisions, unavailable required models, or scope
-changes requiring user input. Progress updates alone are not pauses.
+When executing or resuming an approved plan, follow the
+[execution workflow](references/execution.md) for dispatch, checkpoints, commits,
+review findings, and user handoffs.
 
 ## Write compactly and draw in Mermaid
 
@@ -206,16 +129,8 @@ changes requiring user input. Progress updates alone are not pauses.
 ## Deliver and maintain the plan
 
 Use the project's planning location and format; otherwise use a concise Markdown plan.
-Use [the plan template](references/plan-template.md) as a starting point and omit optional
-sections that add no value. Record scope, execution contract, model roster, WPs,
-dependencies, review gates, and acceptance criteria. Do not promise actual parallel
-execution or model switching when the environment cannot perform it; identify handoffs.
-
-Check that every WP has a model, dependencies, verification, and commit boundary; every
-milestone has a strongest-model review; and review findings can feed assigned fix WPs
-back through the gate. Record unanswered required choices as pending. During authorized
-execution, keep status, findings, checks, and commit hashes current so another session
-can resume without reconstructing the conversation. Include quota observations or explicit
-unknowns, coordinator budget/enforcement, and recovery pointers when applicable. A planning
-document specifies these controls; it does not itself install monitoring, enforce caps,
-or arrange scheduled restarts.
+Use the [plan template](references/plan-template.md) when helpful. Omit unused sections.
+Before delivery, check that each WP can start from its listed dependencies, has a
+suitable worker and a verifiable outcome, and reaches the required review gate.
+Mark pending choices and manual handoffs explicitly. During execution, keep status,
+verification evidence, findings, and commit hashes current.

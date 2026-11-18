@@ -5,21 +5,14 @@ description: "Bootstrap a Python-only uv workspace with PEP 420 namespace packag
 
 # Bootstrap a Python workspace
 
-Create a small working workspace that can grow through explicit member dependencies.
-Read [architecture](references/architecture.md) for naming and ownership decisions and
-[coding conventions](references/coding.md) before writing Python.
+Use the scaffold in a new or empty directory. In an existing repository, inspect its
+layout and apply only the conventions that fit. Consult [architecture](references/architecture.md)
+for naming and member ownership, and [coding conventions](references/coding.md) when writing Python.
 
-## Inputs and defaults
-
-Infer names from the request when possible. Otherwise use a neutral example and state
-the assumption. The renderer accepts a distribution prefix (`example`), one import
-namespace (`example`), and a Python minor version (default `3.12`). These are independent
-concepts; do not derive imports by blindly replacing distribution hyphens.
-
-Use a single shared PEP 420 namespace. The renderer deliberately supports one namespace
-identifier; adapt the assets for a requested nested namespace. Python >=3.12 is required.
-Do not overwrite an existing repository with a scaffold. Inspect it and apply the
-conventions selectively instead.
+Choose the distribution prefix and import namespace independently. Infer them from the
+request, or use neutral names and state the assumption. The renderer accepts one Python
+identifier for the shared PEP 420 namespace. Adapt the assets for nested namespaces.
+The target Python version defaults to 3.12 and must be at least 3.12.
 
 ## Create
 
@@ -30,11 +23,9 @@ python3 /path/to/bootstrap-python-workspace/scripts/bootstrap.py /path/to/new-pr
   --name example --namespace example --python 3.12
 ```
 
-The script uses only the standard library, writes into a new or empty directory, and
-installs nothing. It renders the files in `assets/workspace/`: a virtual root, two
-library members (`core`, `services`), development tasks, meaningful starter tests,
-documentation, and agent instructions. The services member demonstrates a declared
-dependency on core. Remove or rename the example functionality as the product takes shape.
+The standard-library script renders a virtual workspace root, a core library, a services
+library that depends on core, tests, tasks, docs, and agent instructions. Install dependencies
+in the verification step.
 
 ## Complete and verify
 
@@ -57,11 +48,9 @@ Build and install all member wheels together into a clean environment and verify
 namespace imports outside the source checkout. This detects packaging errors editable
 installs can hide. Also run `uv run inv -l` and check that failure exit codes propagate.
 
-For a CLI, apply `build-python-cli` if available, or follow that skill's published
-instructions explicitly. The workspace itself does not depend on another skill.
-Preserve the generated closeout instructions: agents record evidence-backed follow-ups
-in `docs/development/next-steps.md`, remove completed entries, and update documentation
-and the changelog after substantive changes. Never manufacture follow-ups.
+For a requested CLI, use the companion `build-python-cli` workflow when available.
+Keep the generated closeout instructions for updating docs, the changelog, and
+evidence-backed open items in `docs/development/next-steps.md`.
 
 ## Scope
 

@@ -40,6 +40,11 @@ Keep quota/budget fields brief for small plans; explicit unknowns are valid. Use
 | WP-01 | <cohesive outcome> | none | <exact model; reason> | <observable criteria and checks> | <proposed subject> | <optional> |
 | WP-02 | <cohesive outcome> | WP-01 | <exact model; reason> | <observable criteria and checks> | <proposed subject> | <optional> |
 
+Worker allocation: <WPs grouped for sequential execution by the same worker; separate
+agent assignments where useful; brief rationale balancing workload, context reuse,
+time or quality gains, and total token cost>. Reuse a suitable worker for modest WPs
+with shared context. Keep each WP's checks, commits, dependencies, and pauses distinct.
+
 ## Milestones and review gates (optional)
 
 | Milestone | Included WPs | Acceptance criteria | Review gate and model | Work blocked until accepted |

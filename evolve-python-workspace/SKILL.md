@@ -5,16 +5,9 @@ description: "Evolve a Python workspace: add or move members, maintain ownership
 
 # Evolve a Python workspace
 
-Keep the repository understandable as it grows, and preserve useful findings for the
-next agent. Apply architecture guidance when structure changes; apply closeout guidance
-after substantive development. Skip redundant bookkeeping for trivial edits.
-
-## Establish the current contract
-
-Read applicable project instructions, the root and affected member manifests, ownership
-documentation, and the existing development backlog. Inspect the working tree to avoid
-including unrelated changes. Reuse established conventions and task names. The paths
-below are defaults for a new project, not reasons to reorganize an existing one.
+For structural changes, inspect project instructions, affected manifests, and ownership
+records. For substantive task closeout, inspect the working tree and existing backlog.
+Use the project's paths, task names, and conventions. Scale bookkeeping to the change.
 
 ## Evolve architecture
 
@@ -51,26 +44,12 @@ When a commit is part of the task, follow
 type(scope): concise summary
 ```
 
-Use `feat` for new functionality and `fix` for bug fixes. Other useful types are `docs`,
-`refactor`, `perf`, `test`, `build`, `ci`, `style`, and `chore`; follow the project's chosen
-vocabulary. The scope is optional and identifies the affected member or capability. Prefer
-a short imperative summary describing the resulting change. Reserve `style` for formatting
-changes that do not change behavior.
-
-Mark breaking changes with `!` before the colon or a `BREAKING CHANGE:` footer. Explain
-the compatibility impact and migration in the message. Add a body when rationale or
-tradeoffs help; separate the subject, body, and footers with blank lines.
-
-```text
-feat(cli): add command search
-fix(config): reject unknown keys
-docs(workspace): explain member ownership
-refactor(core)!: rename the public configuration loader
-```
-
-Keep each commit cohesive and review the staged diff before writing its message. Match
-the type, scope, and summary to the actual changes. Mention only verification that ran.
-For squash workflows, apply the convention to the final squash commit message as well.
+Use the project's types and an optional scope. Write a short imperative summary of the
+staged change, such as `fix(config): reject unknown keys`. Use `feat` for new behavior,
+`fix` for corrections, and `style` for formatting. Mark a breaking change with `!` or a
+`BREAKING CHANGE:` footer and explain migration. Separate the subject, optional rationale,
+and footers with blank lines. Review the staged diff for cohesion and report only checks
+that ran. Apply the convention to the final message in squash workflows.
 
 ## Keep the responsibility discoverable
 
@@ -81,10 +60,5 @@ project, merge it with equivalent guidance instead of repeating it:
 > follow-ups in the development backlog. Deduplicate existing items, remove completed
 > work, and record meaningful delivered changes in the changelog. Do not invent follow-ups.
 
-An installed skill is not guaranteed to load in every session. This short repository
-instruction keeps the responsibility visible without requiring every agent to read the
-full skill. If accumulated guidance needs consolidation, use `dream-project-knowledge`
-when available; this skill works without it.
-
-Finish with what changed, relevant verification, and any remaining concrete follow-ups.
-Do not expand the current implementation to complete the entire backlog.
+Report the change, checks, and concrete remaining work. For a requested consolidation
+of accumulated guidance, use `dream-project-knowledge` when available.

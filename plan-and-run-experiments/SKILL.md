@@ -5,54 +5,27 @@ description: "Design, execute, and review reproducible experiments with explicit
 
 # Plan and run experiments
 
-Use this workflow for scientific or engineering experiments, including benchmarks,
-ablations, and dataset or model comparisons. Scale the records to the question; a small
-comparison can fit in one document. Planning does not authorize execution, spending,
-provider calls, or changes to external systems. Preserve existing authorization and
-project-specific operational rules. Do not impose software branch or commit checkpoints
-on experiments unless the project or user requires them.
+Use existing project records for benchmarks, ablations, and dataset or model comparisons.
+A small experiment can use one [experiment record](references/experiment-template.md).
+Respect the authorized scope for runs, spending, and external calls. Apply branch and commit
+checkpoints only when requested or required by the project.
 
-## Establish the question and records
+## Establish the question and glossary
 
-Read applicable project instructions, relevant prior results, available artifacts, and
-resource constraints. State the question, hypothesis, alternatives, intended decision,
-and what evidence would change that decision. Separate confirmed facts from assumptions.
-Reuse the project's experiment records and identifiers; otherwise use a concise experiment
-document based on [the experiment template](references/experiment-template.md).
+Inspect prior results, artifacts, and resource limits. Record the hypothesis, alternatives,
+intended decision, and evidence that would change it. Distinguish facts from assumptions.
+Keep the versioned protocol, glossary, run evidence, results, and decision linked.
 
-Maintain a protocol, terminology glossary, execution record, results, and decision in
-those existing records. Preserve historical evidence. Definitions and procedures have one
-canonical home; other documents link to them. Read-only analysis can proceed with the
-available evidence while missing inputs are recorded explicitly.
+Define every experiment code, alias, acronym, abbreviation, metric, and symbol before first
+use, including in filenames, captions, tables, and handoffs. An inline glossary suffices.
+Give each term its scope and operational meaning. Map aliases to exact artifact versions,
+splits, configurations, or model IDs. For metrics, define units, scale, direction,
+denominator, aggregation, and decision thresholds as applicable. Distinguish the unit of
+observation from the independent unit of replication.
 
-## Require a glossary
-
-Every experiment code, condition label, dataset/split alias, model alias, abbreviation,
-acronym, metric shorthand, and mathematical symbol used in maintained experiment records
-must have an explicit definition before first use. This includes labels in tables,
-charts, legends, filenames, and handoffs. Ordinary words, programming syntax, and routine
-library identifiers do not require entries unless repurposed as experiment terminology.
-
-- Give each term its full name, operational meaning, and scope. A label such as `E1`
-  needs the experiment's purpose and condition, not merely the expansion "experiment 1".
-- Map aliases to exact dataset versions, split definitions, model/checkpoint identifiers,
-  configuration versions, or artifact references when applicable. Distinguish a local
-  alias from a provider or system identifier; do not invent missing identifiers.
-- Define metrics and symbols with units, scale, aggregation, and preferred direction
-  where applicable. Explain denominators and decision thresholds rather than relying on
-  a familiar-looking name. Define the unit of observation separately from the unit of
-  replication when they differ.
-- Define terms at their canonical home and link or expand them at first use in a
-  standalone report. Check captions, headings, tables, and exported artifacts as well
-  as prose. Include a definition or glossary link in a report's available format.
-- Keep codes stable within their scope and never silently reuse one for a different
-  condition. Resolve conflicting definitions before comparing affected results. Mark
-  unknown definitions as unresolved; do not guess their meaning or accept conclusions
-  that depend on them. Audit inherited records before relying on their codes; annotate
-  gaps without rewriting frozen historical records.
-
-The glossary is required even for a small experiment; a short inline definition list is
-sufficient. Terminology completeness is part of protocol and final-review acceptance.
+Link or expand definitions in standalone exports. Check inherited terms before relying
+on them. Preserve frozen records, annotate unresolved meanings, and withhold conclusions
+that depend on them. Keep codes stable and resolve conflicting definitions before comparison.
 
 ## Route work by phase
 

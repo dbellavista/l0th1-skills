@@ -20,7 +20,7 @@ as Mermaid blocks; see "Write compactly and draw in Mermaid" in the skill.
 - Branch policy: <current named branch / existing branch / new branch and base; pending if unanswered>
 - Base commit: <record when execution starts>
 - Model roster: <exact identifiers, capabilities, availability, relevant cost constraints>
-- Review model: <strongest available review-capable model and identifier>
+- Review model: <strongest available review-capable model and identifier, or the lesser model the user chose; pending if unanswered>
 - Execution support: <available routing tools or required manual handoffs>
 - Funding and quota pools: <subscription / API / unknown; account aliases, shared model groups>
 - Quota observations: <source, timestamp, usage/reset per exposed window, or unknown>

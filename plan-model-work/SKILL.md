@@ -24,6 +24,11 @@ Before finalizing the plan, ask for these choices unless already answered in the
   milestone pauses for substantial work and problems-only pauses for small, clear tasks.
 - **Branch policy:** use the current branch (name it), or another branch. For another
   branch, clarify whether to use an existing branch or create one; propose a name and base.
+- **Review model:** the default is the strongest available review-capable model. Name it.
+  When it costs more than the implementation models, ask the user to approve it or to pick
+  a lesser model to save tokens. State the tradeoff: a lesser model costs less, but it can
+  miss concurrency, shared-state, and safety-guardrail defects. Use the strongest model
+  until the user answers. Ask once for the whole plan, not at each gate.
 
 Ask these together with unresolved architecture questions where practical. Continue
 independent investigation while answers are pending. Do not treat silence as a branch
@@ -81,6 +86,12 @@ distinct expertise, or relief from context limits justifies the tokens spent bri
 workers and integrating results. Record the grouping and order. Each WP keeps its own
 dependencies, verification, commit, and pause point.
 
+Limit a group by session size, not by WP count. A long session re-reads its whole context
+on every call, and compaction keeps stale detail. End the group at the next WP boundary
+when the worker's context passes about 150k tokens or after a compaction. Start the next
+worker fresh from its WP contract, the last checkpoint, and the accepted artifacts. Treat
+150k as a starting value and tune it with the per-WP records that execution keeps.
+
 Include quota headroom and restart cost in routing decisions. Multiple agents or models
 may consume the same subscription pool; parallelism improves latency, not the allowance.
 Default to one active executor per shared pool when headroom is unknown. Increase only
@@ -89,8 +100,9 @@ quota is low; defer it instead of silently weakening it.
 
 ## Plan execution and review
 
-Assign the strongest available review-capable model to every milestone, or to one final
-review for a plan without milestones. Prefer a fresh reviewer context. Review the
+Assign the approved review model to every milestone, or to one final review for a plan
+without milestones. Without an answer, or when the user approves it, this is the strongest
+available review-capable model. Prefer a fresh reviewer context. Review the
 integrated change against the base commit, dependencies, and acceptance criteria.
 Turn each actionable in-scope finding into a fix WP, then re-review the combined fixes.
 Pause if the same blocker survives two fix-and-review cycles without meaningful progress.

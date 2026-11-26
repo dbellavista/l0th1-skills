@@ -27,6 +27,16 @@ one coordinator-owned execution index. Record partial edits and failed or unrun 
 an interrupted WP remains incomplete until its acceptance checks and commit succeed.
 Checkpoint writes within a WP do not require additional Git commits.
 
+Keep sessions short. A worker follows the size limit in the skill: it finishes the current
+WP, writes its checkpoint, and stops. At a milestone boundary, after review closes, the
+coordinator restarts from the execution index when its context is large (about 150k tokens)
+or it has compacted. Do not carry a long coordinator session across milestones or days.
+
+Record per WP, when the runtime exposes it: context size at start and at commit, whether
+verification passed on the first try, and review findings by severity. Add the session ID.
+A hook or status-line script can write context size at no model cost. Use these records
+to tune the size limit.
+
 On quota pressure, stop new dispatch into the affected pool and checkpoint in-flight work
 where possible. A hard cutoff may prevent a final write, so never rely on a shutdown
 summary alone. On resumption, reconcile saved state against Git and actual artifacts,
@@ -37,8 +47,9 @@ waive a requested user pause or authorize extra spending.
 
 ## Gate delivery on review and fixes
 
-Each milestone requires code review by the strongest available review-capable model.
-Plans without milestones require the same review at the end. Prefer a fresh reviewer
+Each milestone requires code review by the plan's review model: the strongest available
+review-capable model unless the user chose a lesser one. Plans without milestones require
+the same review at the end. Prefer a fresh reviewer
 context, even when the reviewer uses the same model as the implementer. Review the
 integrated change against the base commit and acceptance criteria, including dependency
 boundaries, regressions, and relevant verification evidence.

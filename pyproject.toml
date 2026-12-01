@@ -1,5 +1,5 @@
 [project]
-name = "my-skills"
+name = "l0th1-skills"
 version = "0.1.0"
 description = "Portable development skills and their validation environment"
 requires-python = ">=3.12"

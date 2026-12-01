@@ -77,7 +77,7 @@ def main():
                     if p.is_absolute() or '..' in p.parts or not (member.isfile() or member.isdir()):
                         raise ValueError(f'Unsupported archive entry: {member.name}')
                 tar.extractall(root)
-            license_name = data.get('license_path', 'my-skills.LICENSE')
+            license_name = data.get('license_path', 'l0th1-skills.LICENSE')
             if not isinstance(license_name, str) or Path(license_name).name != license_name or license_name in ('', '.', '..'):
                 raise ValueError('Invalid license path')
             license_target = target / license_name

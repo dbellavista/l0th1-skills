@@ -107,6 +107,15 @@ integrated change against the base commit, dependencies, and acceptance criteria
 Turn each actionable in-scope finding into a fix WP, then re-review the combined fixes.
 Pause if the same blocker survives two fix-and-review cycles without meaningful progress.
 
+Brief the reviewer with the goal, the risks, and the code. Do not list the checks that the
+implementation already makes: a reviewer that gets that list tends to confirm it. Ask for
+two things in every review: destructive or silent effects (what the change can write,
+overwrite, delete, or skip without an error), and behavior changes in existing callers
+(for example, how they handle a new exception or validation). If the project has a
+security review (a skill or a pull-request scanner), run it with the correctness review.
+The two find different defects. If a guard needs a second fix for the same kind of bypass,
+change the approach (for example, compare by identity, not by name).
+
 Plan one verified commit per WP, including investigations and fixes. At a per-WP pause,
 stop after the commit and before the next WP or review. At a milestone pause, finish
 review and required fixes first. With no milestones, the final review is that checkpoint.

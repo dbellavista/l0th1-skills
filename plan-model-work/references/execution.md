@@ -52,7 +52,11 @@ review-capable model unless the user chose a lesser one. Plans without milestone
 the same review at the end. Prefer a fresh reviewer
 context, even when the reviewer uses the same model as the implementer. Review the
 integrated change against the base commit and acceptance criteria, including dependency
-boundaries, regressions, and relevant verification evidence.
+boundaries, regressions, and relevant verification evidence. Brief the reviewer as the
+skill says: goal, risks, and code, not the implementer's checklist. Include destructive or
+silent effects, and behavior changes in existing callers. Where the project has a security
+review or a pull-request scanner, run it before delivery and treat its findings like the
+reviewer's.
 
 The reviewer returns findings with severity, affected locations, evidence or reproduction,
 and a concrete completion criterion. A clean review is valid; do not manufacture fixes.

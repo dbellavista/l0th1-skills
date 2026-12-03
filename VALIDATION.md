@@ -1,5 +1,15 @@
 # Validation
 
+## Reviewer briefing — 2026-12-03
+
+- `plan-model-work`: brief reviewers with goals, risks, and code instead of the
+  implementer's checks; always ask for destructive or silent effects and for behavior
+  changes in existing callers; run an available security review with the correctness
+  review; change approach when a guard needs a second fix for the same bypass kind.
+- Source: a circione PR where a strong-model review missed a crop-overwrites-input defect
+  and a silent skip in an existing caller that a security scanner found. Bundle tests were
+  run; no behavioral exercise of the new guidance is claimed.
+
 ## Narrow Mermaid charts — 2026-11-16
 
 - Added a phone-width rule to the Mermaid section of `plan-model-work` and
